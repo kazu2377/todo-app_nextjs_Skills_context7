@@ -13,19 +13,16 @@ let todos: Todo[] = [
     { id: '2', text: 'Implement Server Actions', completed: true, createdAt: Date.now() - 1000 },
 ];
 
-/**
- * Optimized: Use React.cache() for per-request deduplication (Rule 3.4)
- * If multiple components ask for todos in the same request, we only fetch once.
- */
-export const getTodos = unstable_cache(
-    async (): Promise<Todo[]> => {
-        // Simulate network latency for Waterfall/Suspense demo
-        await new Promise((resolve) => setTimeout(resolve, 1500));
-        return [...todos].sort((a, b) => b.createdAt - a.createdAt);
-    },
-    ['getTodos'],
-    { tags: ['todos'] }
-);
+// Rule 3.4: Use React.cache() / unstable_cache()
+// Note: For this in-memory demo, we disable caching to ensure updates are reflected immediately.
+// In a real app with a real DB, you would use:
+// export const getTodos = unstable_cache(...)
+export const getTodos = async (): Promise<Todo[]> => {
+    console.log('[db] fetching todos, count:', todos.length);
+    // Simulate network latency for Waterfall/Suspense demo
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    return [...todos].sort((a, b) => b.createdAt - a.createdAt);
+};
 
 export async function addTodo(text: string): Promise<Todo> {
     await new Promise((resolve) => setTimeout(resolve, 500));
