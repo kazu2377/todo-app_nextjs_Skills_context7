@@ -21,7 +21,7 @@ export async function createTodoAction(formData: FormData) {
         logAction('create_todo', { length: text.length });
     });
 
-    revalidateTag('todos');
+    revalidateTag('todos', 'default');
 }
 
 export async function toggleTodoAction(id: string, currentState: boolean) {
@@ -31,7 +31,7 @@ export async function toggleTodoAction(id: string, currentState: boolean) {
         logAction('toggle_todo', { id, newState: !currentState });
     });
 
-    revalidateTag('todos');
+    revalidateTag('todos', 'default');
 }
 
 export async function deleteTodoAction(id: string) {
@@ -41,5 +41,5 @@ export async function deleteTodoAction(id: string) {
         logAction('delete_todo', { id });
     });
 
-    revalidateTag('todos');
+    revalidateTag('todos', 'default');
 }
