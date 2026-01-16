@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidateTag } from 'next/cache';
 import { addTodo, toggleTodo, deleteTodo, Todo } from '@/lib/db';
 import { after } from 'next/server';
 
@@ -21,7 +21,7 @@ export async function createTodoAction(formData: FormData) {
         logAction('create_todo', { length: text.length });
     });
 
-    revalidatePath('/');
+    revalidateTag('todos');
 }
 
 export async function toggleTodoAction(id: string, currentState: boolean) {
@@ -31,7 +31,7 @@ export async function toggleTodoAction(id: string, currentState: boolean) {
         logAction('toggle_todo', { id, newState: !currentState });
     });
 
-    revalidatePath('/');
+    revalidateTag('todos');
 }
 
 export async function deleteTodoAction(id: string) {
@@ -41,5 +41,5 @@ export async function deleteTodoAction(id: string) {
         logAction('delete_todo', { id });
     });
 
-    revalidatePath('/');
+    revalidateTag('todos');
 }

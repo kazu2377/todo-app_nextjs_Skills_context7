@@ -1,4 +1,4 @@
-import { cache } from 'react';
+import { unstable_cache } from 'next/cache';
 
 export type Todo = {
     id: string;
@@ -17,11 +17,15 @@ let todos: Todo[] = [
  * Optimized: Use React.cache() for per-request deduplication (Rule 3.4)
  * If multiple components ask for todos in the same request, we only fetch once.
  */
-export const getTodos = cache(async (): Promise<Todo[]> => {
-    // Simulate network latency for Waterfall/Suspense demo
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    return [...todos].sort((a, b) => b.createdAt - a.createdAt);
-});
+export const getTodos = unstable_cache(
+    async (): Promise<Todo[]> => {
+        // Simulate network latency for Waterfall/Suspense demo
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        return [...todos].sort((a, b) => b.createdAt - a.createdAt);
+    },
+    ['getTodos'],
+    { tags: ['todos'] }
+);
 
 export async function addTodo(text: string): Promise<Todo> {
     await new Promise((resolve) => setTimeout(resolve, 500));
